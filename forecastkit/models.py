@@ -39,7 +39,13 @@ class ForecastModel(abc.ABC):
             raise RuntimeError(f"{self.name} must be fitted before predicting")
 
     def _check_horizon(self, horizon: int) -> None:
-        if not isinstance(horizon, (int, np.integer)) or horizon < 1:
+        # bool is a subclass of int, so True would otherwise slip through
+        # as a horizon of 1; reject it explicitly.
+        if (
+            isinstance(horizon, bool)
+            or not isinstance(horizon, (int, np.integer))
+            or horizon < 1
+        ):
             raise ValueError(f"horizon must be a positive integer, got {horizon!r}")
 
     def __repr__(self) -> str:  # pragma: no cover - cosmetic

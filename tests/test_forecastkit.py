@@ -66,7 +66,7 @@ def test_predict_rejects_bad_horizon():
     y = np.arange(30, dtype=float)
     for model in models.all_models():
         model.fit(y)
-        for bad in (0, -5):
+        for bad in (0, -5, True):
             with pytest.raises(ValueError, match="positive integer"):
                 model.predict(bad)
 

@@ -48,6 +48,19 @@ class ForecastModel(abc.ABC):
         ):
             raise ValueError(f"horizon must be a positive integer, got {horizon!r}")
 
+    @staticmethod
+    def _check_positive_int(name: str, value: int) -> None:
+        # Same bool/type guard as _check_horizon, for constructor
+        # parameters such as window and season_length. Without it a
+        # float like 2.5 only fails later, as a cryptic slice error
+        # inside fit().
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, np.integer))
+            or value < 1
+        ):
+            raise ValueError(f"{name} must be a positive integer, got {value!r}")
+
     def __repr__(self) -> str:  # pragma: no cover - cosmetic
         return f"{self.__class__.__name__}()"
 
@@ -58,8 +71,7 @@ class MovingAverage(ForecastModel):
     name = "moving_average"
 
     def __init__(self, window: int = 7):
-        if window < 1:
-            raise ValueError("window must be >= 1")
+        self._check_positive_int("window", window)
         self.window = window
         self._level = 0.0
 
@@ -128,8 +140,7 @@ class SeasonalNaive(ForecastModel):
     name = "seasonal_naive"
 
     def __init__(self, season_length: int = 7):
-        if season_length < 1:
-            raise ValueError("season_length must be >= 1")
+        self._check_positive_int("season_length", season_length)
         self.season_length = season_length
         self._season = np.array([])
 

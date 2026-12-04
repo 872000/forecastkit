@@ -71,6 +71,16 @@ def test_predict_rejects_bad_horizon():
                 model.predict(bad)
 
 
+def test_constructors_reject_bad_window_and_season_length():
+    # A float/bool/str window or season_length should fail fast with a
+    # clear ValueError, not later as a cryptic slice error inside fit().
+    for bad in (0, -1, 2.5, True, "7", None):
+        with pytest.raises(ValueError, match="positive integer"):
+            models.MovingAverage(window=bad)
+        with pytest.raises(ValueError, match="positive integer"):
+            models.SeasonalNaive(season_length=bad)
+
+
 def test_all_models_share_interface():
     y = np.arange(30, dtype=float)
     for model in models.all_models():

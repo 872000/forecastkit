@@ -4,7 +4,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-15%20passing-brightgreen.svg)](#quickstart)
+[![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen.svg)](#quickstart)
 [![No API keys](https://img.shields.io/badge/offline-no%20API%20keys-orange.svg)](#tech-stack)
 
 ForecastKit is a from-scratch demand-forecasting toolkit for retail sales data. It generates realistic synthetic datasets (trend + weekly/yearly seasonality + noise), fits classical models **implemented by hand — no statsmodels, no sklearn**, and validates them with rolling-origin backtesting (MAE/MAPE) so you can pick the best model for each product with evidence, not vibes.
@@ -37,7 +37,7 @@ Everything runs **offline with zero API keys**. If you can `pip install` two pac
 - **Rolling-origin backtesting** — expanding-window evaluation over N origins, scored with **MAE** and **MAPE**, printed as a comparison table with automatic best-model selection (lowest mean MAE).
 - **Forecast charts** — matplotlib PNGs: recent history + per-model forecast overlay, and backtest error bars. All saved to `docs/`.
 - **Real CLI** — `backtest`, `forecast`, `demo` subcommands.
-- **Real test suite** — 15 pytest tests covering model behavior, metric bounds, and backtest edge cases.
+- **Real test suite** — 17 pytest tests covering model behavior, metric bounds, and backtest edge cases.
 
 ## Tech stack
 
@@ -98,7 +98,7 @@ forecastkit/
 │   ├── plotting.py         # matplotlib chart helpers
 │   └── cli.py              # backtest / forecast / demo subcommands
 ├── tests/
-│   └── test_forecastkit.py # 15 pytest tests
+│   └── test_forecastkit.py # 17 pytest tests
 ├── data/
 │   └── demo_sales.csv      # bundled demo dataset (730 days x 3 products)
 ├── docs/

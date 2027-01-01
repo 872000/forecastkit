@@ -15,17 +15,35 @@ from .models import ForecastModel, all_models
 _EPS = 1e-8
 
 
-def mae(actual: np.ndarray, predicted: np.ndarray) -> float:
-    """Mean absolute error."""
+def _validate_pair(actual: np.ndarray,
+                   predicted: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Coerce a metric's inputs to float arrays of identical, non-empty shape.
+
+    Without this, empty inputs silently return NaN and broadcastable but
+    mismatched shapes (e.g. ``(3,)`` vs ``(1,)``) silently score one
+    forecast value against every actual.
+    """
     actual = np.asarray(actual, dtype=float)
     predicted = np.asarray(predicted, dtype=float)
+    if actual.shape != predicted.shape:
+        raise ValueError(
+            f"actual and predicted shapes differ: "
+            f"{actual.shape} vs {predicted.shape}"
+        )
+    if actual.size == 0:
+        raise ValueError("actual and predicted must be non-empty")
+    return actual, predicted
+
+
+def mae(actual: np.ndarray, predicted: np.ndarray) -> float:
+    """Mean absolute error."""
+    actual, predicted = _validate_pair(actual, predicted)
     return float(np.mean(np.abs(actual - predicted)))
 
 
 def mape(actual: np.ndarray, predicted: np.ndarray) -> float:
     """Mean absolute percentage error (percent, 0 at best)."""
-    actual = np.asarray(actual, dtype=float)
-    predicted = np.asarray(predicted, dtype=float)
+    actual, predicted = _validate_pair(actual, predicted)
     denom = np.maximum(np.abs(actual), _EPS)
     return float(np.mean(np.abs(actual - predicted) / denom) * 100.0)
 

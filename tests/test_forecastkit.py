@@ -139,3 +139,13 @@ def test_comparison_table_sorted_by_mae():
 def test_backtest_rejects_short_series():
     with pytest.raises(ValueError):
         bt.rolling_backtest(np.arange(10, dtype=float), horizon=30, n_splits=2)
+
+
+def test_metrics_reject_empty_or_mismatched_inputs():
+    # Empty inputs used to return NaN silently, and a (3,) vs (1,) pair
+    # broadcast one forecast against every actual instead of failing.
+    for metric in (bt.mae, bt.mape):
+        with pytest.raises(ValueError, match="non-empty"):
+            metric(np.array([]), np.array([]))
+        with pytest.raises(ValueError, match="shapes differ"):
+            metric(np.array([1.0, 2.0, 3.0]), np.array([1.0]))
